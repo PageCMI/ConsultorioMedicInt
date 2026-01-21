@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio Médico Integral | Dra. Elsa Iliana Morales Orduña</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #004aad; 
+            --secondary-color: #00b4d8; 
+            --accent-color: #e63946; 
+            --text-color: #333;
+            --light-bg: #f0f7ff;
+            --gradient: linear-gradient(135deg, #004aad 0%, #00b4d8 100%);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { color: var(--primary-color); }
+        a { text-decoration: none; }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo img { height: 55px; width: auto; }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--secondary-color); }
+
+        .btn-cita {
+            background: var(--gradient);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0, 74, 173, 0.3);
+            white-space: nowrap;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 40, 100, 0.7), rgba(0, 150, 200, 0.7)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1600'); 
+            background-size: cover;
+            background-position: center;
+            height: 75vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero-content h1 { 
+            color: white; 
+            font-size: 3.2rem; 
+            margin-bottom: 10px; 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+        .hero-content h2 { color: #e0f2fe; font-size: 1.6rem; font-weight: 400; margin-bottom: 30px; }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-btn:hover { background-color: var(--secondary-color); color: white; transform: scale(1.05); }
+
+        .doctora {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .doctora-img {
+            flex: 1; 
+            min-width: 300px;
+            height: 450px;
+            background: var(--light-bg); border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            color: #aaa; font-weight: bold;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); overflow: hidden;
+            border: 8px solid white;
+        }
+        
+        .doctora-img img { width: 100%; height: 100%; object-fit: cover; }
+        .doctora-info { flex: 1.2; min-width: 300px; }
+        .doctora-info h2 { font-size: 2.2rem; margin-bottom: 20px; position: relative; }
+        .doctora-info h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--secondary-color); margin-top: 10px; }
+
+        .seccion-detalles {
+            padding: 80px 20px;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        .contenedor-detalles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .detalle-item {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .detalle-item:hover { transform: translateY(-10px); }
+        .circulo-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            border: 5px solid var(--secondary-color);
+        }
+        .detalle-item h3 { font-size: 1.4rem; margin-bottom: 15px; }
+
+        .btn-info-extra {
+            display: inline-block;
+            margin-top: 40px;
+            background: var(--gradient);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 74, 173, 0.3);
+        }
+
+        .servicios { padding: 80px 20px; text-align: center; background: white; }
+        .servicios-grid {
+            max-width: 1200px; margin: 50px auto 0;
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px;
+        }
+        .servicio-card {
+            background: #fff; padding: 25px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s;
+            border-bottom: 4px solid var(--secondary-color); text-align: left;
+            display: flex; align-items: center; gap: 15px;
+            cursor: pointer;
+        }
+        .servicio-card:hover { 
+            background: var(--gradient);
+            transform: translateY(-5px);
+        }
+        .servicio-card:hover h3, .servicio-card:hover i { color: white; }
+        .servicio-card h3 { font-size: 1rem; margin: 0; color: #444; transition: 0.3s; }
+        .servicio-card i { color: var(--secondary-color); font-size: 1.5rem; transition: 0.3s; width: 30px; text-align: center; }
+
+        .modal-info {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .close-modal {
+            position: absolute;
+            right: 15px; top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #888;
+        }
+        .modal-content h3 { margin-top: 0; color: var(--primary-color); }
+
+        .contacto { background-color: var(--light-bg); padding: 80px 20px; }
+        .contacto-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; }
+        .info-box { flex: 1; min-width: 300px; background: var(--gradient); color: white; padding: 45px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 74, 173, 0.2); }
+        .info-box h3 { color: white; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 30px;}
+        .info-item { margin-bottom: 25px; font-size: 1.1rem; display: flex; align-items: center;}
+        .info-item i { margin-right: 20px; font-size: 1.6rem; background: rgba(255,255,255,0.2); padding: 12px; border-radius: 50%; flex-shrink: 0; }
+        
+        .mapa-box { flex: 1.5; min-width: 300px; height: 450px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 5px solid white; position: relative; }
+
+        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 40px 20px; }
+        footer p { margin: 5px 0; opacity: 0.8; }
+
+        @media (max-width: 992px) {
+            .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero { height: auto; padding: 100px 20px; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .navbar { flex-direction: column; gap: 15px; text-align: center; padding: 1rem; }
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .nav-links a { margin: 0 5px; font-size: 0.9rem; }
+            .servicios-grid { grid-template-columns: 1fr; }
+            .info-box { padding: 30px 20px; }
+            .mapa-box { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+      <div class="navbar">
+            <div class="logo">
+                <img src="img.jpg" alt="Logo">
+                Consultorio Médico Integral
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="https://wa.me/529717155803" class="btn-cita" target="_blank"><i class="fab fa-whatsapp"></i> Agendar Cita</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu salud es nuestra prioridad</h1>
+            <h2>Dra. Elsa Iliana Morales Orduña</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; font-weight: 300;">Atención médica profesional, cálida y oportuna para toda la familia.</p>
+            <a href="tel:9717155803" class="hero-btn"><i class="fas fa-phone"></i> Llamar Ahora</a>
+        </div>
+    </section>
+
+    <section class="doctora">
+        <div class="doctora-img">
+            <img src="facha.png">
+        </div>
+        <div class="doctora-info">
+            <h2>Comprometidos con tu bienestar</h2>
+            <p>En el <strong>Consultorio Médico Integral</strong>, ofrecemos un servicio de salud completo y humano. La Dra. Elsa Iliana Morales Orduña cuenta con amplia experiencia en el cuidado de pacientes, brindando un diagnóstico certero y un tratamiento eficaz.</p>
+            <p style="font-style: italic; color: var(--secondary-color); font-size: 1.2rem; margin-top: 20px;">"Prevenir es vivir. Cuida tu salud hoy."</p>
+        </div>
+    </section>
+
+    <section class="seccion-detalles">
+        <div class="contenedor-detalles">
+            <div class="detalle-item">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=400" class="circulo-img" alt="Tecnología">
+                <h3>Tecnología de Diagnóstico</h3>
+                <p>Contamos con equipo de última generación para realizar ultrasonidos y estudios de colposcopía con máxima precisión.</p>
+            </div>
+            <div class="detalle-item">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=400" class="circulo-img" alt="Cirugía">
+                <h3>Cirugía y Urgencias</h3>
+                <p>Atención inmediata en urgencias y cirugías generales, garantizando los más altos estándares de higiene y seguridad.</p>
+            </div>
+            <div class="detalle-item">
+                <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=400" class="circulo-img" alt="Confianza">
+                <h3>Confianza y Calidez</h3>
+                <p>Nuestro trato es amable y respetuoso. Buscamos que cada paciente se sienta escuchado y bien cuidado en todo momento.</p>
+            </div>
+        </div>
+        <a href="servicios.html" class="btn-info-extra">Obtener más información</a>
+    </section>
+
+    <section id="servicios" class="servicios">
+        <h2 style="font-size: 2.5rem;">Nuestros Servicios</h2>
+        <p style="color: #666; font-size: 1.1rem;">Contamos con equipo moderno y atención especializada en:</p>
+        <div class="servicios-grid">
+            <div class="servicio-card" data-description="Valoración médica profesional para el diagnóstico y tratamiento de enfermedades comunes y seguimiento de salud."><i class="fas fa-stethoscope"></i> <h3>Consultas Médicas</h3></div>
+            <div class="servicio-card" data-description="Estudios de imagen no invasivos para diagnóstico abdominal, pélvico, obstétrico y de partes blandas."><i class="fas fa-baby"></i> <h3>Ultrasonidos en General</h3></div>
+            <div class="servicio-card" data-description="Atención médica inmediata para situaciones que requieren cuidado oportuno y estabilización."><i class="fas fa-ambulance"></i> <h3>Urgencias Médicas</h3></div>
+            <div class="servicio-card" data-description="Colocación y retiro de métodos anticonceptivos de larga duración altamente efectivos."><i class="fas fa-capsules"></i> <h3>Implantes Subdérmicos</h3></div>
+            <div class="servicio-card" data-description="Procedimientos quirúrgicos menores y generales realizados con los más altos estándares de seguridad."><i class="fas fa-user-md"></i> <h3>Cirugías en General</h3></div>
+            <div class="servicio-card" data-description="Seguimiento detallado mes a mes para asegurar un embarazo saludable y un desarrollo óptimo del bebé."><i class="fas fa-notes-medical"></i> <h3>Control Prenatal</h3></div>
+            <div class="servicio-card" data-description="Examen visual especializado del cuello uterino para la detección temprana de lesiones o anomalías."><i class="fas fa-microscope"></i> <h3>Colposcopia</h3></div>
+            <div class="servicio-card" data-description="Tratamiento para eliminar lesiones cutáneas o cervicales mediante el uso controlado de energía eléctrica."><i class="fas fa-syringe"></i> <h3>Electrofulguración</h3></div>
+            <div class="servicio-card" data-description="Limpieza profunda y cierre de heridas accidentales o quirúrgicas para una cicatrización adecuada."><i class="fas fa-band-aid"></i> <h3>Sutura y Curación</h3></div>
+            <div class="servicio-card" data-description="Control y tratamiento integral de Diabetes, Hipertensión y otras condiciones de largo plazo."><i class="fas fa-heartbeat"></i> <h3>Enfermedades Crónicas</h3></div>
+            <div class="servicio-card" data-description="Asesoría profesional sobre los diversos métodos anticonceptivos según las necesidades de cada paciente."><i class="fas fa-users"></i> <h3>Planificación Familiar</h3></div>
+            <div class="servicio-card" data-description="Pruebas preventivas y tamizajes para la identificación oportuna de cáncer de mama y cervicouterino."><i class="fas fa-ribbon"></i> <h3>Detección de Cáncer</h3></div>
+            <div class="servicio-card" data-description="Procedimiento quirúrgico para el nacimiento del bebé, realizado con cuidado especializado y seguridad hospitalaria."><i class="fas fa-baby-carriage"></i> <h3>Cesáreas</h3></div>
+            <div class="servicio-card" data-description="Atención médica continua y estancia en instalaciones equipadas para la observación y recuperación integral del paciente."><i class="fas fa-bed-pulse"></i> <h3>Hospitalización</h3></div>
+            <div class="servicio-card" data-description="Servicio de radiografía con equipo móvil para diagnósticos rápidos sin necesidad de traslados incómodos para el paciente."><i class="fas fa-x-ray"></i> <h3>Rayos X Portátil</h3></div>
+        </div>
+    </section>
+
+    <div id="infoModal" class="modal-info">
+        <div class="modal-content">
+            <span class="close-modal">×</span>
+            <h3 id="modalTitle">Título</h3>
+            <p id="modalDescription">Descripción</p>
+        </div>
+    </div>
+
+    <section id="contacto" class="contacto">
+        <div class="contacto-container">
+            <div class="info-box">
+                <h3>Contacto y Ubicación</h3>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Dirección:</strong><br>
+                        Fco. Cortes 50, Col. Centro, San Blas Atempa, Oax.
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Teléfono:</strong><br>
+                        <a href="tel:9717155803" style="color:white; font-weight: 600;">971 715 58 03</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-facebook"></i>
+                    <div>
+                        <strong>Síguenos:</strong><br>
+                        <a href="https://www.facebook.com/2016Dra" target="_blank" style="color:white; text-decoration: underline;">Dra. Elsa Morales Orduña</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mapa-box">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.612845625413!2d-95.2294154238596!3d16.324888271960205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85e6f7a02845898f%3A0x4937139e3a6ad9d8!2sCoronel%20Francisco%20Cort%C3%A9s%2050%2C%20Centro%2C%2070786%20San%20Blas%20Atempa%2C%20Oax.!5e0!3m2!1ses-419!2smx!4v1705433140500!5m2!1ses-419!2smx" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <a href="contacto.html" target="_blank" style="position: absolute; bottom: 20px; right: 20px; background: #ea4335; color: white; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-weight: bold; display: flex; align-items: center; gap: 8px; z-index: 10;">
+                   <i class="fas fa-directions"></i> Cómo llegar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-weight: 600; font-size: 1.1rem;">Dra. Elsa Iliana Morales Orduña</p>
+        <p>© 2026 Consultorio Médico Integral. Todos los derechos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 15px;">San Blas Atempa, Oaxaca.</p>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.servicio-card');
+        const modal = document.getElementById('infoModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDescription');
+        const closeBtn = document.querySelector('.close-modal');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h3').innerText;
+                const description = card.getAttribute('data-description');
+                
+                modalTitle.innerText = title;
+                modalDesc.innerText = description;
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeBtn.onclick = () => modal.style.display = 'none';
+        
+        window.onclick = (event) => {
+            if (event.target == modal) modal.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
